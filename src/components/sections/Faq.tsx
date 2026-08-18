@@ -1,59 +1,128 @@
 "use client";
 
 import { useState } from "react";
+import { ChevronDown } from "lucide-react";
 import Container from "../ui/Container";
-import Section from "../ui/Section";
-import FaqItem from "../sections/FaqItem";
 
 const faqs = [
   {
-    question: "How long does a project take?",
+    question: "Do I need any prior experience?",
     answer:
-      "It depends on scope. A simple marketing site typically takes 1–2 weeks. A standard WooCommerce store is 3–4 weeks. Web apps run 6–12 weeks depending on complexity. We'll firm up a timeline during our first call.",
+      "No — we start from the basics, including for complete beginners. No prior coding experience is required.",
   },
   {
-    question: "Do you offer maintenance?",
+    question: "How long is the training?",
     answer:
-      "Yes. I offer monthly maintenance plans starting at $50/month — covering updates, backups, security, and minor content changes.",
+      "Classes run twice a week as part of a structured, multi-week program — currently [X weeks]. Exact dates and duration are confirmed when you enroll.",
   },
   {
-    question: "Do you work with international clients?",
-    answer:
-      "Yes. Most of my clients are based outside Nigeria. I work in your timezone, communicate clearly, and accept international payments via Stripe, Wise, and Paystack.",
+    question: "Is it online or in person?",
+    answer: "[Online / In-person / Hybrid — update this with the current cohort's format].",
   },
   {
-    question: "Do I own the code and design?",
+    question: "Will I actually build projects?",
     answer:
-      "Yes — fully. Once a project is paid for, the code, design files, hosting access, and all assets are transferred to you. No lock-in, no ongoing licenses, no strings.",
+      "Yes — the program is project-based throughout. You'll work through the Learning Roadmap step by step and build the kind of projects covered in Projects You'll Build, not just theory.",
+  },
+  {
+    question: "Do I receive a certificate?",
+    answer:
+      "Yes. Completing the program includes a Certificate of Completion, the final step on the Learning Roadmap.",
+  },
+  {
+    question: "Can I pay in installments?",
+    answer: "[Add your installment/payment policy here].",
   },
 ];
 
-export default function Faq() {
+export default function FAQ() {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   const handleToggle = (index: number) => {
-    setOpenIndex(openIndex === index ? null : index);
+    setOpenIndex((current) => (current === index ? null : index));
   };
 
   return (
-    <Section id="faq">
+    <section
+      aria-labelledby="faq-heading"
+      className="py-20 md:py-28"
+      style={{ backgroundColor: "var(--bg-section)" }}
+    >
       <Container>
-        <h2 className="text-3xl md:text-4xl font-medium tracking-tight text-foreground mb-12">
-          Frequently asked
-        </h2>
+        <div className="max-w-2xl">
+          <h2
+            id="faq-heading"
+            className="text-3xl md:text-4xl font-medium tracking-tight"
+            style={{ color: "var(--brand-heading)" }}
+          >
+            Frequently Asked Questions
+          </h2>
+          <p className="mt-4 text-base md:text-lg" style={{ color: "var(--text-secondary)" }}>
+            Straight answers about how the program works.
+          </p>
+        </div>
 
-        <div className="border-b border-primary/15">
-          {faqs.map((faq, index) => (
-            <FaqItem
-              key={faq.question}
-              question={faq.question}
-              answer={faq.answer}
-              isOpen={openIndex === index}
-              onToggle={() => handleToggle(index)}
-            />
-          ))}
+        <div className="mt-10 flex max-w-3xl flex-col gap-4">
+          {faqs.map((faq, index) => {
+            const isOpen = openIndex === index;
+            const panelId = `faq-panel-${index}`;
+            const buttonId = `faq-button-${index}`;
+
+            return (
+              <div
+                key={faq.question}
+                className="rounded-xl border"
+                style={{ borderColor: "var(--border-default)" }}
+              >
+                <h3>
+                  <button
+                    id={buttonId}
+                    type="button"
+                    onClick={() => handleToggle(index)}
+                    aria-expanded={isOpen}
+                    aria-controls={panelId}
+                    className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left"
+                  >
+                    <span
+                      className="text-base font-medium md:text-lg"
+                      style={{ color: "var(--brand-heading)" }}
+                    >
+                      {faq.question}
+                    </span>
+                    <ChevronDown
+                      size={20}
+                      aria-hidden="true"
+                      className={`shrink-0 transition-transform duration-200 ${
+                        isOpen ? "rotate-180" : ""
+                      }`}
+                      style={{ color: "var(--brand-cta)" }}
+                    />
+                  </button>
+                </h3>
+
+                <div
+                  id={panelId}
+                  role="region"
+                  aria-labelledby={buttonId}
+                  aria-hidden={!isOpen}
+                  className={`grid transition-[grid-template-rows] duration-300 ease-in-out ${
+                    isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
+                  }`}
+                >
+                  <div className="overflow-hidden">
+                    <p
+                      className="px-5 pb-5 text-sm leading-relaxed md:text-base"
+                      style={{ color: "var(--text-secondary)" }}
+                    >
+                      {faq.answer}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            );
+          })}
         </div>
       </Container>
-    </Section>
+    </section>
   );
 }

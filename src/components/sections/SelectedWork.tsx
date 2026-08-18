@@ -1,40 +1,104 @@
-import Image from "next/image";
+import { ArrowRight } from "lucide-react";
+import Link from "next/link";
 import Container from "../ui/Container";
-import Section from "../ui/Section";
 import { projects } from "../../data/projects";
+
+const gradientAngles = [135, 160, 110, 145];
+
+function getCategoryLabel(category: string) {
+  return category.split(" — ")[0];
+}
 
 export default function SelectedWork() {
   return (
-    <Section id="work">
+    <section
+      aria-labelledby="selected-work-heading"
+      className="py-20 md:py-28"
+      style={{ backgroundColor: "var(--bg-section)" }}
+    >
       <Container>
-        <h2 className="text-3xl md:text-4xl font-medium tracking-tight text-foreground mb-12">
-          Selected work
-        </h2>
+        <div className="max-w-2xl">
+          <h2
+            id="selected-work-heading"
+            className="text-3xl md:text-4xl font-medium tracking-tight"
+            style={{ color: "var(--brand-heading)" }}
+          >
+            Selected Work
+          </h2>
+          <p className="mt-4 text-base md:text-lg" style={{ color: "var(--text-secondary)" }}>
+            A few projects I&apos;ve designed and built end-to-end.
+          </p>
+        </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {projects.map((project) => (
-            <article key={project.slug} className="group cursor-pointer">
+        <div className="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-2">
+          {projects.map((project, index) => (
+            <article key={project.slug} className="card group overflow-hidden p-0">
               <div
-                className={`relative ${project.cardColor} aspect-4/3 rounded-lg mb-4 overflow-hidden transition-transform group-hover:scale-[1.01]`}
+                role="img"
+                aria-label={`${project.name} — project preview`}
+                className="relative h-56 w-full overflow-hidden md:h-64"
+                style={{
+                  background: `linear-gradient(${gradientAngles[index % gradientAngles.length]}deg, color-mix(in srgb, var(--brand-heading) 12%, var(--bg-page)), color-mix(in srgb, var(--brand-cta) 22%, var(--bg-page)))`,
+                }}
               >
-                {project.image && (
-                  <Image
-                    src={project.image}
-                    alt={`${project.name} — project preview`}
-                    fill
-                    className="object-cover"
-                    sizes="(max-width: 768px) 100vw, 50vw"
-                  />
-                )}
+                <div
+                  className="absolute inset-0 transition-transform duration-500 ease-out group-hover:scale-105"
+                  style={{
+                    background:
+                      "linear-gradient(0deg, color-mix(in srgb, var(--brand-heading) 25%, transparent), transparent 60%)",
+                  }}
+                  aria-hidden="true"
+                />
               </div>
-              <h3 className="text-lg font-medium text-foreground mb-1">
-                {project.name}
-              </h3>
-              <p className="text-sm text-muted">{project.category}</p>
+
+              <div className="p-6 md:p-8">
+                <p
+                  className="text-xs font-medium uppercase tracking-wide"
+                  style={{ color: "var(--brand-cta)" }}
+                >
+                  {getCategoryLabel(project.category)}
+                </p>
+                <h3
+                  className="mt-2 text-xl font-medium md:text-2xl"
+                  style={{ color: "var(--brand-heading)" }}
+                >
+                  {project.name}
+                </h3>
+                <p
+                  className="mt-3 line-clamp-2 text-sm leading-relaxed md:text-base"
+                  style={{ color: "var(--text-secondary)" }}
+                >
+                  {project.summary}
+                </p>
+
+                <div className="mt-5 flex flex-wrap gap-2">
+                  {project.stack.slice(0, 4).map((tech) => (
+                    <span
+                      key={tech}
+                      className="rounded-full border px-2.5 py-1 text-xs font-medium"
+                      style={{
+                        borderColor: "var(--border-default)",
+                        color: "var(--text-secondary)",
+                      }}
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+
+                <Link
+                  href={`/work/${project.slug}`}
+                  className="mt-6 inline-flex items-center gap-2 text-sm font-medium transition-colors hover:text-[var(--brand-cta-hover)]"
+                  style={{ color: "var(--brand-cta)" }}
+                >
+                  View Case Study
+                  <ArrowRight size={16} aria-hidden="true" />
+                </Link>
+              </div>
             </article>
           ))}
         </div>
       </Container>
-    </Section>
+    </section>
   );
 }

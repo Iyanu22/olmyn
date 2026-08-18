@@ -1,24 +1,27 @@
-import About from "../components/sections/About";
-import ContactCta from "../components/sections/ContactCta";
 import Faq from "../components/sections/Faq";
+import FinalCTA from "../components/sections/FinalCTA";
+import FounderMessage from "../components/sections/FounderMessage";
 import Hero from "../components/sections/Hero";
-import Process from "../components/sections/Process";
+import LearningRoadmap from "../components/sections/LearningRoadmap";
 import SelectedWork from "../components/sections/SelectedWork";
-import Services from "../components/sections/Services";
-import Testimonials from "../components/sections/Testimonials";
-
+import SoftwareSolutions from "../components/sections/SoftwareSolutions";
+import StudentProjects from "../components/sections/StudentProjects";
+import TrustedTechnologies from "../components/sections/TrustedTechnologies";
+import WhyChooseOlmyn from "../components/sections/WhyChooseOlmyn";
 
 export default function Home() {
   return (
-        <>
-          <Hero />
-          <SelectedWork />
-          <Process />
-          <Services />
-          <About />
-          <Testimonials />
-          <Faq />
-          <ContactCta />
-        </>
+    <>
+      <Hero />
+      <TrustedTechnologies />
+      <WhyChooseOlmyn />
+      <LearningRoadmap />
+      <StudentProjects />
+      <SoftwareSolutions />
+      <SelectedWork />
+      <FounderMessage />
+      <Faq />
+      <FinalCTA />
+    </>
   );
 }
