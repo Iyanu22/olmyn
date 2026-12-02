@@ -3,39 +3,17 @@
 import { useState } from "react";
 import { ChevronDown } from "lucide-react";
 import Container from "../ui/Container";
+import { generalFaqs, type FaqItem } from "../../data/faq";
 
-const faqs = [
-  {
-    question: "Do I need any prior experience?",
-    answer:
-      "No — we start from the basics, including for complete beginners. No prior coding experience is required.",
-  },
-  {
-    question: "How long is the training?",
-    answer:
-      "Classes run twice a week as part of a structured, multi-week program — currently [X weeks]. Exact dates and duration are confirmed when you enroll.",
-  },
-  {
-    question: "Is it online or in person?",
-    answer: "[Online / In-person / Hybrid — update this with the current cohort's format].",
-  },
-  {
-    question: "Will I actually build projects?",
-    answer:
-      "Yes — the program is project-based throughout. You'll work through the Learning Roadmap step by step and build the kind of projects covered in Projects You'll Build, not just theory.",
-  },
-  {
-    question: "Do I receive a certificate?",
-    answer:
-      "Yes. Completing the program includes a Certificate of Completion, the final step on the Learning Roadmap.",
-  },
-  {
-    question: "Can I pay in installments?",
-    answer: "[Add your installment/payment policy here].",
-  },
-];
+type FaqProps = {
+  items?: FaqItem[];
+  description?: string;
+};
 
-export default function FAQ() {
+export default function FAQ({
+  items = generalFaqs,
+  description = "Straight answers about how our training and project process works.",
+}: FaqProps) {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   const handleToggle = (index: number) => {
@@ -46,7 +24,7 @@ export default function FAQ() {
     <section
       aria-labelledby="faq-heading"
       className="py-20 md:py-28"
-      style={{ backgroundColor: "var(--bg-section)" }}
+      style={{ backgroundColor: "var(--bg-page)" }}
     >
       <Container>
         <div className="max-w-2xl">
@@ -58,12 +36,12 @@ export default function FAQ() {
             Frequently Asked Questions
           </h2>
           <p className="mt-4 text-base md:text-lg" style={{ color: "var(--text-secondary)" }}>
-            Straight answers about how the program works.
+            {description}
           </p>
         </div>
 
         <div className="mt-10 flex max-w-3xl flex-col gap-4">
-          {faqs.map((faq, index) => {
+          {items.map((faq, index) => {
             const isOpen = openIndex === index;
             const panelId = `faq-panel-${index}`;
             const buttonId = `faq-button-${index}`;
@@ -81,7 +59,7 @@ export default function FAQ() {
                     onClick={() => handleToggle(index)}
                     aria-expanded={isOpen}
                     aria-controls={panelId}
-                    className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left"
+                    className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-cta)] focus-visible:ring-inset"
                   >
                     <span
                       className="text-base font-medium md:text-lg"

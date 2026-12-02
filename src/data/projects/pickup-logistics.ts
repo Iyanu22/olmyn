@@ -21,6 +21,10 @@ const pickupLogistics: Project = {
   summary:
     "Frontend engineering on a real logistics platform — role-based auth flows for three user types, OTP verification, Stripe payment integration, and a driver dashboard, built inside a team codebase and shipped through real integration bugs.",
 
+  attribution: "Team project",
+  roleNote:
+    "Iyanuoluwa contributed frontend engineering to PickupLogistics — auth flows, the driver dashboard, and payment integration — working inside an existing team codebase via ArchSaint Nexus. This was not built solo or by Olmyn Technologies alone.",
+
   challenge: {
     headline:
       "A logistics platform with three distinct user roles, real payment flows, and the kind of integration bugs that only show up in production.",

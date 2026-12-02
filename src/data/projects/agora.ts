@@ -16,6 +16,10 @@ const agora: Project = {
   summary:
     "A semantic matching engine for Nigeria's informal economy — voice-first, WhatsApp-native, built to connect providers and buyers in markets where search doesn't work.",
 
+  attribution: "Team project",
+  roleNote:
+    "Built collaboratively during the ArchSaint Nexus Cohort Hackathon. Iyanuoluwa contributed product thinking and prototype development as part of a team.",
+
   challenge: {
     headline: "Coming soon.",
     body: "Coming soon.",

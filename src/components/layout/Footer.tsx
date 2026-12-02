@@ -1,31 +1,36 @@
-import { Globe, Mail, Phone } from "lucide-react";
+import type { ComponentType } from "react";
+import { Mail } from "lucide-react";
+import { FaLinkedin } from "react-icons/fa";
 import Image from "next/image";
 import Link from "next/link";
 import Container from "../ui/Container";
-import NewsletterForm from "./NewsletterForm";
+import { founder, siteConfig } from "../../data/site";
 
 const quickLinks = [
   { label: "Home", href: "/" },
   { label: "Training", href: "/training" },
-  { label: "Solutions", href: "/solutions" },
+  { label: "Services", href: "/solutions" },
   { label: "Projects", href: "/projects" },
   { label: "About", href: "/about" },
 ];
 
-const trainingLinks = [
-  { label: "Web Development", href: "/training" },
-  { label: "Curriculum", href: "/#learning-roadmap-heading" },
+const getStartedLinks = [
+  { label: "Enroll", href: "/enroll" },
+  { label: "Book a Consultation", href: "/contact" },
   { label: "FAQ", href: "/#faq-heading" },
 ];
 
-const socialLinks = [
-  { label: "Email", icon: Mail, href: "#" },
-  { label: "Phone", icon: Phone, href: "#" },
-  { label: "Website", icon: Globe, href: "#" },
+type SocialIcon = ComponentType<{ size?: number }>;
+
+const socialLinks: { label: string; icon: SocialIcon; href: string }[] = [
+  { label: "Email", icon: Mail, href: `mailto:${siteConfig.contactEmail}` },
+  ...(founder.links[0]?.href
+    ? [{ label: "LinkedIn", icon: FaLinkedin as SocialIcon, href: founder.links[0].href }]
+    : []),
 ];
 
 const linkClassName =
-  "text-sm font-medium text-[var(--brand-heading)] transition-colors hover:text-[var(--brand-cta)]";
+  "text-sm font-medium text-[var(--brand-heading)] transition-colors hover:text-[var(--brand-cta)] rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-cta)] focus-visible:ring-offset-2";
 
 export default function Footer() {
   return (
@@ -54,16 +59,21 @@ export default function Footer() {
               </span>
             </Link>
             <p className="text-[var(--text-secondary)] mt-4 max-w-xs text-sm leading-relaxed">
-              Practical web development training and real software solutions
-              for growing businesses.
+              Practical technology education, user-focused digital solutions and creative services for
+              individuals and growing businesses.
+            </p>
+            <p className="mt-2 max-w-xs text-xs italic" style={{ color: "var(--text-secondary)" }}>
+              {siteConfig.tagline}
             </p>
             <div className="mt-6 flex items-center gap-3">
               {socialLinks.map(({ label, icon: Icon, href }) => (
                 <Link
                   key={label}
                   href={href}
+                  target={href.startsWith("http") ? "_blank" : undefined}
+                  rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
                   aria-label={label}
-                  className="flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border-default)] text-[var(--brand-cta)] transition-colors hover:bg-[var(--bg-hover)]"
+                  className="flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border-default)] text-[var(--brand-cta)] transition-colors hover:bg-[var(--bg-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-cta)] focus-visible:ring-offset-2"
                 >
                   <Icon size={16} />
                 </Link>
@@ -86,12 +96,12 @@ export default function Footer() {
             </ul>
           </nav>
 
-          <nav aria-label="Training">
+          <nav aria-label="Get Started">
             <h3 className="text-[var(--brand-heading)] text-sm font-semibold uppercase tracking-wide">
-              Training
+              Get Started
             </h3>
             <ul className="mt-4 flex flex-col gap-3">
-              {trainingLinks.map((link) => (
+              {getStartedLinks.map((link) => (
                 <li key={link.href}>
                   <Link href={link.href} className={linkClassName}>
                     {link.label}
@@ -103,12 +113,16 @@ export default function Footer() {
 
           <div>
             <h3 className="text-[var(--brand-heading)] text-sm font-semibold uppercase tracking-wide">
-              Newsletter
+              Contact
             </h3>
-            <p className="text-[var(--text-secondary)] mt-4 text-sm leading-relaxed">
-              Get updates on new cohorts and features — no spam.
-            </p>
-            <NewsletterForm />
+            <ul className="mt-4 flex flex-col gap-3">
+              <li>
+                <a href={`mailto:${siteConfig.contactEmail}`} className={linkClassName}>
+                  {siteConfig.contactEmail}
+                </a>
+              </li>
+              <li className="text-sm text-[var(--text-secondary)]">{siteConfig.location.display}</li>
+            </ul>
           </div>
         </div>
 

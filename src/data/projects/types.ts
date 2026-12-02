@@ -13,6 +13,13 @@ export type Project = {
 
   summary: string;
 
+  /** Distinguishes the founder's solo work from collaborative/team projects. */
+  attribution: "Personal project" | "Team project" | "Prototype";
+  /** Required context for team projects: the founder's actual role and contribution. */
+  roleNote?: string;
+  liveUrl?: string;
+  repoUrl?: string;
+
   challenge: {
     headline: string;
     body: string;

@@ -16,6 +16,8 @@ const castvote: Project = {
   summary:
     "A real-time team retrospective app built for distributed teams that care about the quality of their reflection.",
 
+  attribution: "Personal project",
+
   challenge: {
     headline: "Coming soon.",
     body: "Coming soon.",
