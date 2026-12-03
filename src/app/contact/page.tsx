@@ -1,74 +1,61 @@
-import type { Metadata } from "next";
-import PageHeader from "../../components/layout/PageHeader";
+import PageHero from "../../components/sections/PageHero";
+import EnquiryForm from "../../components/forms/EnquiryForm";
 import Container from "../../components/ui/Container";
-import ContactForm from "../../components/forms/ContactForm";
-import { contactReasons, siteConfig } from "../../data/site";
+import SectionHeading from "../../components/ui/SectionHeading";
+import TextLink from "../../components/ui/TextLink";
+import WhatsAppButton from "../../components/ui/WhatsAppButton";
+import { siteConfig } from "../../data/site";
+import { pageMetadata } from "../../lib/metadata";
 
-export const metadata: Metadata = {
-  title: "Contact Olmyn Technologies",
-  description:
-    "Tell us about your technology training, digital solutions, or creative design inquiry and we'll follow up.",
-  alternates: { canonical: "/contact" },
-};
+export const metadata = pageMetadata({
+  title: "Contact",
+  description: "Book an Olpaid demo, get a quote for a digital project, ask about training or send Olmyn Technologies a message.",
+  path: "/contact",
+});
 
-type ContactPageProps = {
-  searchParams: Promise<{ reason?: string }>;
-};
+const routes = [
+  { who: "I run a school or tutorial centre", text: "See how Olpaid manages school fees.", cta: "Book an Olpaid demo", href: "/products/olpaid?request=A+demo#demo", event: "olpaid_demo_click" },
+  { who: "I run a business or organisation", text: "Websites, applications, branding and automation.", cta: "Get a quote", href: "/solutions?request=A+quote#enquire", event: "quote_click" },
+  { who: "I want to learn", text: "Web development and digital skills.", cta: "Ask about training", href: "/academy#enquire", event: "academy_enquire_click" },
+];
 
-export default async function ContactPage({ searchParams }: ContactPageProps) {
-  const { reason } = await searchParams;
-  const defaultReason = contactReasons.some((r) => r.value === reason)
-    ? (reason as (typeof contactReasons)[number]["value"])
-    : "general";
-
+export default function ContactPage() {
   return (
     <>
-      <PageHeader
-        eyebrow="Contact"
-        title="Let's Talk About Your Project"
-        description="Tell us about your technology training, digital solutions, or creative design inquiry and we'll follow up."
-      />
+      <PageHero title="How can we help?" intro="Choose what fits you best, so your message goes to the right place." />
 
-      <section className="py-16 md:py-20" style={{ backgroundColor: "var(--bg-page)" }}>
+      <section className="py-14 md:py-20">
         <Container>
-          <div className="grid grid-cols-1 gap-12 lg:grid-cols-[1fr_1.3fr]">
-            <div>
-              <h2 className="text-xl font-medium" style={{ color: "var(--brand-heading)" }}>
-                Reach Us Directly
-              </h2>
-              <dl className="mt-6 flex flex-col gap-5">
-                <div>
-                  <dt className="text-sm font-semibold uppercase tracking-wide" style={{ color: "var(--brand-cta)" }}>
-                    Email
-                  </dt>
-                  <dd className="mt-1">
-                    <a
-                      href={`mailto:${siteConfig.contactEmail}`}
-                      className="text-base font-medium hover:text-[var(--brand-cta-hover)]"
-                      style={{ color: "var(--brand-cta)" }}
-                    >
-                      {siteConfig.contactEmail}
-                    </a>
-                  </dd>
-                </div>
-                <div>
-                  <dt className="text-sm font-semibold uppercase tracking-wide" style={{ color: "var(--brand-cta)" }}>
-                    Location
-                  </dt>
-                  <dd className="mt-1 text-base" style={{ color: "var(--text-secondary)" }}>
-                    {siteConfig.location.display}
-                  </dd>
-                </div>
-              </dl>
-              <p className="mt-8 text-sm leading-relaxed" style={{ color: "var(--text-secondary)" }}>
-                Prefer to fill out a form? Use the form and we&apos;ll get back to you by email.
-              </p>
-            </div>
+          <ul className="grid gap-x-10 md:grid-cols-3">
+            {routes.map(({ who, text, cta, href, event }) => (
+              <li key={who} className="border-t-4 border-blue py-6">
+                <h2 className="text-xl text-navy">{who}</h2>
+                <p className="mt-2">{text}</p>
+                <TextLink href={href} event={event} className="mt-5 text-navy">
+                  {cta}
+                </TextLink>
+              </li>
+            ))}
+          </ul>
+        </Container>
+      </section>
 
-            <div className="card p-6 md:p-8">
-              <ContactForm defaultReason={defaultReason} />
+      <section className="border-t border-line bg-mist py-16 md:py-24">
+        <Container className="grid gap-10 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
+          <div>
+            <SectionHeading title="Something else?">Send us a message, or email us directly.</SectionHeading>
+            <p className="mt-6">
+              <a href={`mailto:${siteConfig.contactEmail}`} data-event="email_click" className="break-words font-medium text-navy underline">
+                {siteConfig.contactEmail}
+              </a>
+              <br />
+              {siteConfig.location}
+            </p>
+            <div className="mt-6">
+              <WhatsAppButton message="Hello Olmyn, I have a question." />
             </div>
           </div>
+          <EnquiryForm kind="general" />
         </Container>
       </section>
     </>

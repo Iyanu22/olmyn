@@ -1,25 +1,22 @@
 import type { MetadataRoute } from "next";
-import { siteConfig } from "../data/site";
+import { products } from "../data/products";
 import { projects } from "../data/projects";
+import { siteConfig } from "../data/site";
+import { servicePages } from "../data/solutions";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const staticRoutes = [
+  const paths = [
     "",
-    "/training",
+    "/products",
+    ...products.map((p) => `/products/${p.slug}`),
     "/solutions",
+    ...servicePages.map((s) => `/solutions/${s.slug}`),
+    "/academy",
     "/projects",
+    ...projects.filter((p) => !p.href).map((p) => `/projects/${p.slug}`),
     "/about",
     "/contact",
-    "/enroll",
-  ].map((path) => ({
-    url: `${siteConfig.url}${path}`,
-    lastModified: new Date(),
-  }));
-
-  const projectRoutes = projects.map((project) => ({
-    url: `${siteConfig.url}/work/${project.slug}`,
-    lastModified: new Date(),
-  }));
-
-  return [...staticRoutes, ...projectRoutes];
+    "/privacy",
+  ];
+  return paths.map((path) => ({ url: `${siteConfig.url}${path}` }));
 }

@@ -1,201 +1,54 @@
 @import "tailwindcss";
 
-@theme {
-  /* ---------- Brand colors (layer 1: raw values) ---------- */
-  --color-navy-950: #001B53;      /* primary headings, footer bg */
-  --color-navy-900: #032B6E;      /* hover/darker navy where needed */
-  --color-accent-600: #0069DF;    /* CTA buttons, links, icons */
-  --color-accent-500: #2B8CE8;    /* lighter accent (hovers, secondary highlights) */
-
-  --color-white: #FFFFFF;         /* background */
-  --color-ink-900: #1A1A1A;       /* body text */
-  --color-ink-500: #6E7480;       /* secondary/muted text */
-
-  --color-border: #E8EDF4;        /* default borders */
-  --color-hover-bg: #F3F8FF;      /* hover background */
-  --color-section-bg: #F8FAFC;    /* alternating section background */
-
-  /* ---------- Font ---------- */
-  --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
-
-  /* ---------- Radius scale (rounded-2xl cards per design direction) ---------- */
-  --radius-card: 1.25rem;    /* 20px */
-  --radius-card-lg: 1.5rem; /* 24px */
+@theme inline {
+  --font-sans: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
 }
 
-/* ---------- Layer 2: semantic tokens ----------
-   Components should reference these, not the raw
-   --color-navy-950 / --color-accent-600 values directly,
-   so the brand palette can shift later without touching
-   every component. */
+@theme {
+  /* Olmyn brand */
+  --color-navy: #0a2a74;
+  --color-blue: #2b8ce8; /* accents only: white text on it is too faint to read */
+  --color-ink: #1c1a1f;
+  --color-muted: #6e7480; /* on white or mist only */
+  --color-line: #d9e1ee;
+  --color-mist: #f9fbff;
+  --color-sky: #e3effc;
+
+  /* Olpaid's own brand, for Olpaid sections only */
+  --color-forest: #0e3b2e;
+  --color-mint: #3fbf8f;
+}
+
 @layer base {
-  :root {
-    --brand-heading: var(--color-navy-950);
-    --brand-cta: var(--color-accent-600);
-    --brand-cta-hover: var(--color-navy-900);
-    --brand-link: var(--color-accent-600);
-
-    --bg-page: var(--color-white);
-    --bg-section: var(--color-section-bg);
-    --bg-hover: var(--color-hover-bg);
-    --bg-footer: var(--color-navy-950);
-    --bg-footer-deep: #00133D;
-
-    --text-primary: var(--color-ink-900);
-    --text-secondary: var(--color-ink-500);
-    --text-on-footer: var(--color-white);
-    --text-on-footer-link: #C7D4EA;
-    --text-on-footer-muted: #8FA3CC;
-
-    --border-default: var(--color-border);
-
-    /* ---------- Hero background/CTA tokens ---------- */
-    --hero-gradient-start: #001B53;
-    --hero-gradient-mid: #03266F;
-    --hero-radial-glow: rgba(255, 255, 255, 0.06);
-    --hero-blob-color: rgba(0, 105, 223, 0.18);
-    --hero-grid-line: rgba(255, 255, 255, 0.04);
-    --hero-badge-bg: rgba(255, 255, 255, 0.08);
-    --hero-badge-border: rgba(255, 255, 255, 0.12);
-    --hero-cta-hover: #2A84EA;
+  html {
+    scroll-padding-top: 6rem;
   }
 
   body {
-    background-color: var(--bg-page);
-    color: var(--text-primary);
-    font-family: var(--font-sans);
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
+    @apply bg-white font-sans text-ink antialiased;
   }
 
-  h1, h2, h3, h4 {
-    color: var(--brand-heading);
-    font-weight: 500;
+  h1,
+  h2,
+  h3 {
+    @apply font-semibold text-balance;
   }
 
-  a {
-    color: var(--brand-link);
+  :focus-visible {
+    outline: 3px solid var(--color-blue);
+    outline-offset: 2px;
   }
 }
 
-/* ---------- Reusable utility classes for common brand patterns ---------- */
-@layer components {
-  .section-alt {
-    background-color: var(--bg-section);
-  }
-
-  .card {
-    background-color: var(--color-white);
-    border: 1px solid var(--border-default);
-    border-radius: var(--radius-card);
-    transition: box-shadow 0.2s ease, transform 0.2s ease;
-  }
-
-  .card:hover {
-    box-shadow: 0 8px 24px rgba(0, 27, 83, 0.08);
-    transform: translateY(-2px);
-  }
-
-  .btn-primary {
-    background-color: var(--brand-cta);
-    color: var(--color-white);
-    border-radius: 0.5rem;
-    padding: 0.75rem 1.5rem;
-    font-weight: 500;
-    transition: background-color 0.2s ease;
-  }
-
-  .btn-primary:hover {
-    background-color: var(--brand-cta-hover);
-  }
-
-  .btn-secondary {
-    background-color: transparent;
-    color: var(--brand-heading);
-    border: 1px solid var(--border-default);
-    border-radius: 0.5rem;
-    padding: 0.75rem 1.5rem;
-    font-weight: 500;
-    transition: background-color 0.2s ease;
-  }
-
-  .btn-secondary:hover {
-    background-color: var(--bg-hover);
-  }
-
-  .footer-navy {
-    background-color: var(--bg-footer);
-    color: var(--text-on-footer);
-  }
-
-  .footer-navy .muted {
-    color: var(--text-on-footer-muted);
-  }
-}
-
-/* ---------- Hero background/entrance animation ---------- */
-@keyframes hero-float-a {
-  0%, 100% { transform: translate(0, 0); }
-  50% { transform: translate(24px, -28px); }
-}
-
-@keyframes hero-float-b {
-  0%, 100% { transform: translate(0, 0); }
-  50% { transform: translate(-28px, 24px); }
-}
-
-@keyframes hero-fade-up {
-  from { opacity: 0; transform: translateY(16px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-@layer components {
-  .hero-blob-1 { animation: hero-float-a 18s ease-in-out infinite; }
-  .hero-blob-2 { animation: hero-float-b 22s ease-in-out infinite; }
-  .hero-blob-3 { animation: hero-float-a 26s ease-in-out infinite reverse; }
-
-  .hero-fade-in {
-    animation: hero-fade-up 0.7s ease-out both;
-  }
-
-  .hero-fade-in-delayed {
-    animation: hero-fade-up 0.7s ease-out 0.15s both;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .hero-blob-1, .hero-blob-2, .hero-blob-3, .hero-fade-in, .hero-fade-in-delayed {
-      animation: none;
-    }
-  }
-}
-
-/* ---------- Illustration system: gentle panel floating ---------- */
-@keyframes illo-float-slow {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-10px); }
-}
-
-@keyframes illo-float-fast {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(8px); }
-}
-
-@keyframes illo-rise-in {
-  from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-@layer components {
-  .illo-float-slow { animation: illo-float-slow 7s ease-in-out infinite; }
-  .illo-float-fast { animation: illo-float-fast 8s ease-in-out infinite; }
-  .illo-rise-in { animation: illo-rise-in 0.6s ease-out both; }
+/* The cut corner of the Olmyn logo. */
+@utility cut-corner {
+  clip-path: polygon(0 0, calc(100% - 2.25rem) 0, 100% 2.25rem, 100% 100%, 0 100%);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.001ms !important;
-    animation-iteration-count: 1 !important;
+  *,
+  *::before,
+  *::after {
     transition-duration: 0.001ms !important;
-    scroll-behavior: auto !important;
   }
 }

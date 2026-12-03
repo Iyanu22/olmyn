@@ -1,134 +1,67 @@
-import type { ComponentType } from "react";
-import { Mail } from "lucide-react";
-import { FaLinkedin } from "react-icons/fa";
 import Image from "next/image";
 import Link from "next/link";
 import Container from "../ui/Container";
+import { products } from "../../data/products";
+import { servicePages } from "../../data/solutions";
 import { founder, siteConfig } from "../../data/site";
 
-const quickLinks = [
-  { label: "Home", href: "/" },
-  { label: "Training", href: "/training" },
-  { label: "Services", href: "/solutions" },
-  { label: "Projects", href: "/projects" },
-  { label: "About", href: "/about" },
+const columns = [
+  { title: "Products", links: products.map((p) => ({ label: p.name, href: `/products/${p.slug}` })) },
+  { title: "Digital Solutions", links: servicePages.map((s) => ({ label: s.name, href: `/solutions/${s.slug}` })) },
+  {
+    title: "Company",
+    links: [
+      { label: "About", href: "/about" },
+      { label: "Olmyn Academy", href: "/academy" },
+      { label: "Projects", href: "/projects" },
+      { label: "Contact", href: "/contact" },
+      { label: "Privacy Policy", href: "/privacy" },
+    ],
+  },
 ];
-
-const getStartedLinks = [
-  { label: "Enroll", href: "/enroll" },
-  { label: "Book a Consultation", href: "/contact" },
-  { label: "FAQ", href: "/#faq-heading" },
-];
-
-type SocialIcon = ComponentType<{ size?: number }>;
-
-const socialLinks: { label: string; icon: SocialIcon; href: string }[] = [
-  { label: "Email", icon: Mail, href: `mailto:${siteConfig.contactEmail}` },
-  ...(founder.links[0]?.href
-    ? [{ label: "LinkedIn", icon: FaLinkedin as SocialIcon, href: founder.links[0].href }]
-    : []),
-];
-
-const linkClassName =
-  "text-sm font-medium text-[var(--brand-heading)] transition-colors hover:text-[var(--brand-cta)] rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-cta)] focus-visible:ring-offset-2";
 
 export default function Footer() {
   return (
-    <footer
-      className="border-t border-[var(--border-default)]"
-      style={{ backgroundColor: "var(--bg-page)" }}
-    >
-      <Container>
-        <div className="grid grid-cols-1 gap-10 py-16 sm:grid-cols-2 md:py-20 lg:grid-cols-4">
-          <div>
-            <Link href="/" className="inline-flex items-center gap-3">
-              <Image
-                src="/logo-icon.png"
-                alt="Olmyn Technologies"
-                width={432}
-                height={445}
-                className="h-10 w-auto rounded-lg"
-              />
-              <span className="flex flex-col leading-tight">
-                <span className="text-lg font-semibold tracking-tight text-[var(--brand-heading)]">
-                  OLMYN
-                </span>
-                <span className="text-[var(--text-secondary)] text-xs font-medium tracking-widest">
-                  TECHNOLOGIES
-                </span>
-              </span>
-            </Link>
-            <p className="text-[var(--text-secondary)] mt-4 max-w-xs text-sm leading-relaxed">
-              Websites for Nigerian schools, shops and small businesses.
-            </p>
-            <p className="mt-2 max-w-xs text-xs italic" style={{ color: "var(--text-secondary)" }}>
-              {siteConfig.tagline}
-            </p>
-            <div className="mt-6 flex items-center gap-3">
-              {socialLinks.map(({ label, icon: Icon, href }) => (
-                <Link
-                  key={label}
-                  href={href}
-                  target={href.startsWith("http") ? "_blank" : undefined}
-                  rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
-                  aria-label={label}
-                  className="flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border-default)] text-[var(--brand-cta)] transition-colors hover:bg-[var(--bg-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-cta)] focus-visible:ring-offset-2"
-                >
-                  <Icon size={16} />
-                </Link>
-              ))}
-            </div>
+    <footer className="border-t border-line">
+      <Container className="py-14">
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1.2fr_1fr]">
+          <div className="max-w-xs">
+            <Image src="/logo-lockup.png" alt="Olmyn Technologies" width={678} height={227} className="h-12 w-auto" />
+            <p className="mt-5">Digital products, practical business solutions and technology education.</p>
+            <address className="mt-5 not-italic">
+              {siteConfig.location}
+              <br />
+              <a href={`mailto:${siteConfig.contactEmail}`} className="break-words text-navy underline">
+                {siteConfig.contactEmail}
+              </a>
+              <br />
+              <a href={founder.linkedIn} target="_blank" rel="noopener noreferrer" className="text-navy underline">
+                Founder on LinkedIn
+              </a>
+            </address>
           </div>
 
-          <nav aria-label="Quick Links">
-            <h3 className="text-[var(--brand-heading)] text-sm font-semibold uppercase tracking-wide">
-              Quick Links
-            </h3>
-            <ul className="mt-4 flex flex-col gap-3">
-              {quickLinks.map((link) => (
-                <li key={link.href}>
-                  <Link href={link.href} className={linkClassName}>
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-
-          <nav aria-label="Get Started">
-            <h3 className="text-[var(--brand-heading)] text-sm font-semibold uppercase tracking-wide">
-              Get Started
-            </h3>
-            <ul className="mt-4 flex flex-col gap-3">
-              {getStartedLinks.map((link) => (
-                <li key={link.href}>
-                  <Link href={link.href} className={linkClassName}>
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-
-          <div>
-            <h3 className="text-[var(--brand-heading)] text-sm font-semibold uppercase tracking-wide">
-              Contact
-            </h3>
-            <ul className="mt-4 flex flex-col gap-3">
-              <li>
-                <a href={`mailto:${siteConfig.contactEmail}`} className={linkClassName}>
-                  {siteConfig.contactEmail}
-                </a>
-              </li>
-              <li className="text-sm text-[var(--text-secondary)]">{siteConfig.location.display}</li>
-            </ul>
-          </div>
+          {columns.map((column) => (
+            <nav key={column.title} aria-label={column.title}>
+              <h2 className="text-navy">{column.title}</h2>
+              <ul className="mt-3">
+                {column.links.map((link) => (
+                  <li key={link.href}>
+                    <Link href={link.href} className="inline-block py-1.5 hover:text-navy hover:underline">
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          ))}
         </div>
 
-        <div className="border-t border-[var(--border-default)] py-6">
-          <p className="text-[var(--text-secondary)] text-xs">
-            © {new Date().getFullYear()} Olmyn Technologies. All rights reserved.
+        <div className="mt-12 flex flex-col gap-2 border-t border-line pt-6 text-sm text-muted sm:flex-row sm:justify-between">
+          <p>
+            © {new Date().getFullYear()} {siteConfig.legalName}
           </p>
+          <p>Olpaid is a product of Olmyn Technologies.</p>
         </div>
       </Container>
     </footer>

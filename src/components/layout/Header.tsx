@@ -4,170 +4,125 @@ import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
-import { Menu, X } from "lucide-react";
+import { ChevronDown, Menu, X } from "lucide-react";
 import Container from "../ui/Container";
-
-const NavLinks = [
-  { label: "Services", href: "/solutions" },
-  { label: "Projects", href: "/projects" },
-  { label: "Training", href: "/training" },
-  { label: "About", href: "/about" },
-  { label: "Contact", href: "/contact" },
-];
-
-const focusRing =
-  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-cta)] focus-visible:ring-offset-2";
+import Button from "../ui/Button";
+import { navigation } from "../../data/navigation";
 
 export default function Header() {
   const pathname = usePathname();
-  const [scrolled, setScrolled] = useState(false);
-  const [mobileOpen, setMobileOpen] = useState(false);
-  const [renderedPathname, setRenderedPathname] = useState(pathname);
-  const menuButtonRef = useRef<HTMLButtonElement>(null);
-  const mobileMenuRef = useRef<HTMLDivElement>(null);
-
-  if (pathname !== renderedPathname) {
-    setRenderedPathname(pathname);
-    setMobileOpen(false);
-  }
+  /** The open dropdown's label, "mobile" for the phone menu, or null. */
+  const [open, setOpen] = useState<string | null>(null);
+  const header = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  useEffect(() => {
-    if (!mobileOpen) return;
-
-    document.body.style.overflow = "hidden";
-
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        setMobileOpen(false);
-        menuButtonRef.current?.focus();
-      }
+    if (!open) return;
+    const close = (event: Event) => {
+      if (event instanceof KeyboardEvent && event.key !== "Escape") return;
+      if (!(event instanceof KeyboardEvent) && header.current?.contains(event.target as Node)) return;
+      setOpen(null);
+      if (event instanceof KeyboardEvent) header.current?.querySelector<HTMLElement>("[aria-expanded=true]")?.focus();
     };
-
-    const handleClickOutside = (event: MouseEvent) => {
-      if (
-        mobileMenuRef.current &&
-        !mobileMenuRef.current.contains(event.target as Node) &&
-        !menuButtonRef.current?.contains(event.target as Node)
-      ) {
-        setMobileOpen(false);
-      }
-    };
-
-    document.addEventListener("keydown", handleKeyDown);
-    document.addEventListener("mousedown", handleClickOutside);
-
+    document.addEventListener("keydown", close);
+    document.addEventListener("pointerdown", close);
+    document.addEventListener("focusin", close);
     return () => {
-      document.body.style.overflow = "";
-      document.removeEventListener("keydown", handleKeyDown);
-      document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("keydown", close);
+      document.removeEventListener("pointerdown", close);
+      document.removeEventListener("focusin", close);
     };
-  }, [mobileOpen]);
+  }, [open]);
 
-  const closeMobileMenu = () => setMobileOpen(false);
-
-  const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
+  const isCurrent = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
+  const linkStyle = (href: string) =>
+    `rounded px-3 py-2 text-[0.9375rem] font-medium ${isCurrent(href) ? "text-navy underline decoration-blue decoration-2 underline-offset-8" : "text-ink hover:text-navy"}`;
+  const closeMenu = () => setOpen(null);
 
   return (
-    <header className="sticky top-0 z-50 px-2 pt-2 md:px-3 md:pt-3">
-      <div
-        className={`rounded-b-2xl transition-colors duration-300 ${
-          scrolled
-            ? "bg-white border-b border-[var(--border-default)] shadow-sm"
-            : "bg-white/70 backdrop-blur-md border-b border-transparent"
-        }`}
-      >
-        <Container>
-          <div className="flex h-16 md:h-20 items-center justify-between">
-            <Link href="/" className={`shrink-0 rounded-md ${focusRing}`}>
-              <Image
-                src="/logo.png"
-                alt="Olmyn Technologies"
-                width={769}
-                height={369}
-                priority
-                className="h-9 w-auto md:h-11"
-              />
-            </Link>
+    <header ref={header} className="sticky top-0 z-50 border-b border-line bg-white">
+      <Container className="flex h-[4.5rem] items-center justify-between gap-4">
+        <Link href="/" onClick={closeMenu} className="shrink-0">
+          <Image src="/logo-lockup.png" alt="Olmyn Technologies home" width={678} height={227} loading="eager" className="h-11 w-auto" />
+        </Link>
 
-            <nav aria-label="Primary" className="hidden md:flex items-center gap-8">
-              {NavLinks.map((link) => (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  aria-current={isActive(link.href) ? "page" : undefined}
-                  className={`text-sm transition-colors rounded-sm underline-offset-4 ${focusRing} ${
-                    isActive(link.href)
-                      ? "font-semibold text-[var(--brand-cta)] underline"
-                      : "font-medium text-[var(--text-primary)] hover:text-[var(--brand-cta)]"
-                  }`}
-                >
-                  {link.label}
-                </Link>
-              ))}
-            </nav>
-
-            <div className="hidden md:flex items-center gap-3">
-              <Link href="/contact?reason=visibility-review" className={`btn-primary ${focusRing}`}>
-                Get a free review
-              </Link>
-            </div>
-
-            <button
-              ref={menuButtonRef}
-              type="button"
-              aria-label={mobileOpen ? "Close menu" : "Open menu"}
-              aria-expanded={mobileOpen}
-              aria-controls="mobile-menu"
-              onClick={() => setMobileOpen((open) => !open)}
-              className={`md:hidden inline-flex items-center justify-center rounded-md p-2 text-[var(--brand-heading)] ${focusRing}`}
-            >
-              {mobileOpen ? <X size={24} /> : <Menu size={24} />}
-            </button>
-          </div>
-
-          {mobileOpen && (
-            <div
-              id="mobile-menu"
-              ref={mobileMenuRef}
-              className="md:hidden pb-6 border-t border-[var(--border-default)]"
-            >
-              <nav aria-label="Mobile" className="flex flex-col gap-1 pt-4">
-                {NavLinks.map((link) => (
-                  <Link
-                    key={link.href}
-                    href={link.href}
-                    onClick={closeMobileMenu}
-                    aria-current={isActive(link.href) ? "page" : undefined}
-                    className={`rounded-md px-2 py-2.5 text-base font-medium transition-colors ${focusRing} ${
-                      isActive(link.href)
-                        ? "text-[var(--brand-cta)] bg-[var(--bg-hover)]"
-                        : "text-[var(--text-primary)] hover:bg-[var(--bg-hover)] hover:text-[var(--brand-cta)]"
-                    }`}
-                  >
-                    {link.label}
+        <nav aria-label="Main" className="hidden lg:block">
+          <ul className="flex items-center">
+            {navigation.map((item) => (
+              <li key={item.label} className="relative">
+                {item.children ? (
+                  <>
+                    <button type="button" aria-expanded={open === item.label} onClick={() => setOpen(open === item.label ? null : item.label)} className={`flex items-center gap-1 ${linkStyle(item.href)}`}>
+                      {item.label}
+                      <ChevronDown size={16} aria-hidden="true" />
+                    </button>
+                    {open === item.label && (
+                      <ul className="absolute left-0 top-full mt-3 w-72 border border-line bg-white p-2 shadow-lg">
+                        {item.children.map((child) => (
+                          <li key={child.label}>
+                            <Link href={child.href} onClick={closeMenu} className="block rounded px-3 py-2.5 hover:bg-sky">
+                              <span className="block font-medium text-navy">{child.label}</span>
+                              {child.detail && <span className="block text-sm">{child.detail}</span>}
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </>
+                ) : (
+                  <Link href={item.href} onClick={closeMenu} aria-current={isCurrent(item.href) ? "page" : undefined} className={linkStyle(item.href)}>
+                    {item.label}
                   </Link>
-                ))}
-              </nav>
-              <div className="flex flex-col gap-3 pt-4">
-                <Link
-                  href="/contact?reason=visibility-review"
-                  onClick={closeMobileMenu}
-                  className={`btn-primary text-center ${focusRing}`}
-                >
-                  Get a free review
-                </Link>
-              </div>
-            </div>
-          )}
-        </Container>
-      </div>
+                )}
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <div className="flex items-center gap-2">
+          <Button href="/contact" event="header_contact_click" className="!px-4 !py-2.5 text-[0.9375rem]">
+            Let&apos;s Talk
+          </Button>
+          <button
+            type="button"
+            aria-expanded={open === "mobile"}
+            aria-controls="mobile-menu"
+            aria-label={open === "mobile" ? "Close menu" : "Open menu"}
+            onClick={() => setOpen(open === "mobile" ? null : "mobile")}
+            className="rounded p-2 text-navy lg:hidden"
+          >
+            {open === "mobile" ? <X size={26} /> : <Menu size={26} />}
+          </button>
+        </div>
+      </Container>
+
+      {open === "mobile" && (
+        <nav id="mobile-menu" aria-label="Main" className="max-h-[calc(100dvh-4.5rem)] overflow-y-auto border-t border-line lg:hidden">
+          <Container className="py-4">
+            <ul>
+              {navigation.map((item) => (
+                <li key={item.label} className="border-b border-line py-1 last:border-0">
+                  <Link href={item.href} onClick={closeMenu} aria-current={pathname === item.href ? "page" : undefined} className="block py-2.5 text-lg font-medium text-navy">
+                    {item.label}
+                  </Link>
+                  {item.children && (
+                    <ul className="pb-2 pl-4">
+                      {item.children
+                        .filter((child) => child.href !== item.href)
+                        .map((child) => (
+                          <li key={child.label}>
+                            <Link href={child.href} onClick={closeMenu} className="block py-2">
+                              {child.label}
+                            </Link>
+                          </li>
+                        ))}
+                    </ul>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </Container>
+        </nav>
+      )}
     </header>
   );
 }

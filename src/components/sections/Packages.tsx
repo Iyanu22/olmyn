@@ -1,55 +1,39 @@
 import { Check } from "lucide-react";
-import Link from "next/link";
+import Button from "../ui/Button";
 import Container from "../ui/Container";
+import SectionHeading from "../ui/SectionHeading";
 import { packages } from "../../data/packages";
 
-const focusRing =
-  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-cta)] focus-visible:ring-offset-2";
-
+/** Website packages. Each button opens the enquiry form further down the same page. */
 export default function Packages() {
   return (
-    <section id="packages" aria-labelledby="packages-heading" className="scroll-mt-20 py-16 md:py-24" style={{ backgroundColor: "var(--bg-section)" }}>
+    <section id="packages" className="py-16 md:py-24">
       <Container>
-        <h2 id="packages-heading" className="text-3xl font-medium tracking-tight md:text-4xl" style={{ color: "var(--brand-heading)" }}>
-          Which one sounds like you?
-        </h2>
-
-        <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-3">
-          {packages.map(({ name, situation, startingPrice, billing, includes, cta, contactReason, highlighted }) => (
-            <article key={name} className="card flex flex-col p-6 md:p-7" style={highlighted ? { borderColor: "var(--brand-cta)" } : undefined}>
-              <p className="text-xl font-medium leading-snug" style={{ color: "var(--brand-heading)" }}>
-                {situation}
+        <SectionHeading title="Website packages">Final price, scope and date are agreed in writing before you pay a deposit.</SectionHeading>
+        <div className="mt-10 grid border border-line lg:grid-cols-3 lg:divide-x lg:divide-line">
+          {packages.map(({ name, audience, startingPrice, monthly, includes, cta }) => (
+            <article key={name} className="flex flex-col border-b border-line p-6 last:border-b-0 md:p-8 lg:border-b-0">
+              <h3 className="text-xl text-navy">{name}</h3>
+              <p className="mt-1">{audience}</p>
+              <p className="mt-5">
+                From <span className="text-3xl font-semibold text-navy">{startingPrice}</span>
+                {monthly && " a month"}
               </p>
-              <h3 className="mt-5 text-base font-medium" style={{ color: "var(--text-secondary)" }}>
-                {name}
-              </h3>
-              <p className="text-sm" style={{ color: "var(--text-secondary)" }}>
-                from{" "}
-                <span className="text-3xl font-semibold tracking-tight" style={{ color: "var(--brand-heading)" }}>
-                  {startingPrice}
-                </span>
-                {billing === "monthly" && " / month"}
-              </p>
-
-              <ul className="mb-7 mt-5 flex flex-1 flex-col gap-2.5">
+              <ul className="mb-8 mt-5 flex-1 space-y-2.5">
                 {includes.map((item) => (
-                  <li key={item} className="flex gap-2.5 text-base">
-                    <Check size={18} aria-hidden="true" className="mt-1 shrink-0" style={{ color: "var(--brand-cta)" }} />
+                  <li key={item} className="flex gap-2.5">
+                    <Check size={18} aria-hidden="true" className="mt-1 shrink-0 text-blue" />
                     {item}
                   </li>
                 ))}
               </ul>
-
-              <Link href={`/contact?reason=${contactReason}`} className={`${highlighted ? "btn-primary" : "btn-secondary"} text-center ${focusRing}`}>
+              <Button href={`?request=A+quote&service=${encodeURIComponent(name)}#enquire`} variant="secondary" event="package_click">
                 {cta}
-              </Link>
+              </Button>
             </article>
           ))}
         </div>
-
-        <p className="mt-6 text-sm" style={{ color: "var(--text-secondary)" }}>
-          Domain and hosting are billed separately.
-        </p>
+        <p className="mt-4 text-sm text-muted">Domain and hosting are billed separately.</p>
       </Container>
     </section>
   );
