@@ -8,9 +8,9 @@ import { Menu, X } from "lucide-react";
 import Container from "../ui/Container";
 
 const NavLinks = [
-  { label: "Training", href: "/training" },
   { label: "Services", href: "/solutions" },
   { label: "Projects", href: "/projects" },
+  { label: "Training", href: "/training" },
   { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
 ];
@@ -114,11 +114,8 @@ export default function Header() {
             </nav>
 
             <div className="hidden md:flex items-center gap-3">
-              <Link href="/contact" className={`btn-secondary ${focusRing}`}>
-                Book a Consultation
-              </Link>
-              <Link href="/enroll" className={`btn-primary ${focusRing}`}>
-                Join Our Training
+              <Link href="/contact?reason=visibility-review" className={`btn-primary ${focusRing}`}>
+                Get a free review
               </Link>
             </div>
 
@@ -160,18 +157,11 @@ export default function Header() {
               </nav>
               <div className="flex flex-col gap-3 pt-4">
                 <Link
-                  href="/contact"
-                  onClick={closeMobileMenu}
-                  className={`btn-secondary text-center ${focusRing}`}
-                >
-                  Book a Consultation
-                </Link>
-                <Link
-                  href="/enroll"
+                  href="/contact?reason=visibility-review"
                   onClick={closeMobileMenu}
                   className={`btn-primary text-center ${focusRing}`}
                 >
-                  Join Our Training
+                  Get a free review
                 </Link>
               </div>
             </div>

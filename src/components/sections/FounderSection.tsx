@@ -14,14 +14,14 @@ type FounderSectionProps = {
 export default function FounderSection({ variant = "home", background = "section" }: FounderSectionProps) {
   const isHome = variant === "home";
   const bio = isHome
-    ? "Iyanuoluwa Olajide is a frontend developer, graphic designer and the founder of Olmyn Technologies. She builds responsive, user-friendly websites and creates the visual designs that help small businesses look as professional online as they are in person. When you work with Olmyn, you work directly with the person designing and building your site."
+    ? "You deal directly with the person who designs and builds your website."
     : founder.bio;
 
   return (
     <section
       id="founder"
       aria-labelledby="founder-heading"
-      className="py-20 md:py-28"
+      className="py-16 md:py-24"
       style={{ backgroundColor: background === "page" ? "var(--bg-page)" : "var(--bg-section)" }}
     >
       <Container>
@@ -45,7 +45,7 @@ export default function FounderSection({ variant = "home", background = "section
                   fill
                   sizes="(min-width: 768px) 280px, 192px"
                   className="object-cover"
-                  style={{ objectPosition: "50% 32%" }}
+                  style={{ objectPosition: "50% 85%" }}
                 />
               </div>
             </div>

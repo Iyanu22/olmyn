@@ -59,8 +59,7 @@ export default function Footer() {
               </span>
             </Link>
             <p className="text-[var(--text-secondary)] mt-4 max-w-xs text-sm leading-relaxed">
-              Practical technology education, user-focused digital solutions and creative services for
-              individuals and growing businesses.
+              Websites for Nigerian schools, shops and small businesses.
             </p>
             <p className="mt-2 max-w-xs text-xs italic" style={{ color: "var(--text-secondary)" }}>
               {siteConfig.tagline}

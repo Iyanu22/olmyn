@@ -10,10 +10,7 @@ type FaqProps = {
   description?: string;
 };
 
-export default function FAQ({
-  items = generalFaqs,
-  description = "Straight answers about how our training and project process works.",
-}: FaqProps) {
+export default function FAQ({ items = generalFaqs, description }: FaqProps) {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   const handleToggle = (index: number) => {
@@ -23,7 +20,7 @@ export default function FAQ({
   return (
     <section
       aria-labelledby="faq-heading"
-      className="py-20 md:py-28"
+      className="py-16 md:py-24"
       style={{ backgroundColor: "var(--bg-page)" }}
     >
       <Container>
@@ -33,11 +30,13 @@ export default function FAQ({
             className="text-3xl md:text-4xl font-medium tracking-tight"
             style={{ color: "var(--brand-heading)" }}
           >
-            Frequently Asked Questions
+            Quick answers
           </h2>
-          <p className="mt-4 text-base md:text-lg" style={{ color: "var(--text-secondary)" }}>
-            {description}
-          </p>
+          {description && (
+            <p className="mt-4 text-base md:text-lg" style={{ color: "var(--text-secondary)" }}>
+              {description}
+            </p>
+          )}
         </div>
 
         <div className="mt-10 flex max-w-3xl flex-col gap-4">

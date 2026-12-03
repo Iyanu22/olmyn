@@ -47,41 +47,22 @@ export const generalFaqs: FaqItem[] = [
   },
 ];
 
-/** Homepage FAQs, written for small-business owners considering a website or visibility package. */
+/** Homepage FAQs for small-business owners. Keep answers to a sentence or two. */
 export const businessFaqs: FaqItem[] = [
   {
-    question: "How much does a website cost?",
-    answer:
-      "A starter landing page begins from ₦60,000 and a full business website from ₦120,000. The final price depends on what you need, and you'll get a clear written quote before any work starts.",
-  },
-  {
-    question: "Do I have to pay everything upfront?",
-    answer:
-      "No. We agree a deposit to begin, and the balance is paid in milestones written into your quote. You approve the work before it goes live.",
+    question: "Do I pay everything upfront?",
+    answer: "No. You pay a deposit to start, then the rest in agreed stages.",
   },
   {
     question: "How long does it take?",
-    answer:
-      "It depends on the scope and how quickly your content (text, photos, logo) is ready. A landing page is the fastest option. Larger websites take longer. We agree the timeline in writing before we start.",
+    answer: "One page is quickest. We agree a date in writing before you pay.",
   },
   {
-    question: "Can customers reach me on WhatsApp from the website?",
-    answer:
-      "Yes. Our landing page and website packages include a click-to-chat WhatsApp button, so customers can message you directly from the site.",
+    question: "Who handles the domain and hosting?",
+    answer: "We can set them up for you. Their cost is listed separately in your quote.",
   },
   {
-    question: "Do you handle the domain name and hosting?",
-    answer:
-      "We can set up your domain and hosting for you, or work with an account you already have. Any third-party costs are listed separately in your quote so you know exactly what you're paying for.",
-  },
-  {
-    question: "What happens after my website launches?",
-    answer:
-      "It's yours. If you'd like help keeping it current, the monthly Visibility Care package covers updates, social media designs and profile maintenance.",
-  },
-  {
-    question: "I already have an Instagram page. Do I still need a website?",
-    answer:
-      "Social media is great for reaching people. A website gives customers one reliable place to check your services, prices and contact details, and it helps you show up on Google. The free review will tell you honestly whether it's worth it for your business.",
+    question: "I already sell on Instagram. Do I need a website?",
+    answer: "Maybe not. A website helps people searching Google find you. The free review will tell you if it's worth it.",
   },
 ];
