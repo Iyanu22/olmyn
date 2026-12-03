@@ -31,8 +31,8 @@ export default function Footer() {
             <address className="mt-5 not-italic">
               {siteConfig.location}
               <br />
-              <a href={`mailto:${siteConfig.contactEmail}`} className="break-words text-navy underline">
-                {siteConfig.contactEmail}
+              <a href={`mailto:${siteConfig.contactEmail}`} data-event="email_click" className="text-navy underline">
+                Email us
               </a>
               <br />
               <a href={founder.linkedIn} target="_blank" rel="noopener noreferrer" className="text-navy underline">

@@ -58,10 +58,12 @@ export const enquiryForms = {
     division: "Olmyn Academy",
     submit: "Send enquiry",
     fields: [
+      { name: "request", label: "What would you like?", type: "select", required: true, options: ["Training for myself", "Training for a school or organisation"], wide: true },
       name,
+      { name: "organisation", label: "School or organisation", type: "text", autoComplete: "organization" },
       phone,
       email,
-      { name: "interest", label: "I'm interested in", type: "select", required: true, options: ["Web development", "Digital skills for beginners", "Mentorship", "Training for a group or school"] },
+      { name: "interest", label: "Interested in", type: "select", required: true, options: ["Web development", "Digital skills for beginners", "Mentorship", "Not sure yet"], wide: true },
       { name: "message", label: "Anything we should know?", type: "textarea", wide: true },
     ],
   },
@@ -106,7 +108,7 @@ export function validateEnquiry(kind: EnquiryKind, values: Values): Values {
 /** The enquiry as a plain-text email. */
 export function composeEnquiry(kind: EnquiryKind, values: Values, page: string) {
   const who = values.organisation || values.name;
-  const what = values.request || values.interest || values.topic || "Enquiry";
+  const what = [values.request, values.interest || values.topic].filter(Boolean).join(", ") || "Enquiry";
   const lines = fieldsOf(kind).filter((f) => values[f.name]).map((f) => `${f.label}: ${values[f.name]}`);
   return {
     subject: `[${enquiryForms[kind].division}] ${what}: ${who}`.replace(/\s+/g, " "),

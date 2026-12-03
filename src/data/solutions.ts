@@ -1,3 +1,5 @@
+import { work, type WorkImage } from "./work";
+
 export type ServicePage = {
   slug: string;
   name: string;
@@ -6,7 +8,10 @@ export type ServicePage = {
   title: string;
   intro: string;
   offers: { name: string; detail: string }[];
-  example: { src: string; width: number; height: number; alt: string; caption: string };
+  /** One line for the home page. */
+  summary: string;
+  /** Real work for the top of the page, the most relevant first. Without any, the page shows the workflow diagram. */
+  work: WorkImage[];
   description: string;
 };
 
@@ -24,13 +29,8 @@ export const servicePages: ServicePage[] = [
       { name: "Landing pages", detail: "One focused page for a single campaign, service or event." },
       { name: "Website maintenance", detail: "Regular updates, so your site never shows last year's information." },
     ],
-    example: {
-      src: "/projects/olpaid-website.webp",
-      width: 1360,
-      height: 850,
-      alt: "Olpaid's website home page with the headline Every naira, accounted for",
-      caption: "The Olpaid website, designed and built by Olmyn.",
-    },
+    summary: "Be easy to find online, and easy to contact.",
+    work: [work("tiebreak"), work("wiyanos"), work("olpaid")],
     description: "Responsive business, school and landing-page websites for Nigerian businesses, with clear starting prices.",
   },
   {
@@ -46,13 +46,12 @@ export const servicePages: ServicePage[] = [
       { name: "Online requests", detail: "Bookings, applications and approvals without the paper forms." },
       { name: "Integrations", detail: "Connections to the tools you already use, where they allow it." },
     ],
-    example: {
-      src: "/olpaid/student-ledger.webp",
-      width: 1545,
-      height: 1092,
-      alt: "Olpaid's student ledger, listing each student's bill, payments and balance",
-      caption: "Olpaid's student ledger, part of our own software for schools.",
-    },
+    summary: "Replace spreadsheets and paper with one system.",
+    work: [
+      work("olpaid", { src: "/olpaid/ledger-wide.webp", alt: "Olpaid's student ledger, listing each student's bill, payments and balance" }),
+      work("castvote"),
+      work("bookshelf"),
+    ],
     description: "Custom web applications that replace spreadsheets and paper with tools built around your business process.",
   },
   {
@@ -68,13 +67,8 @@ export const servicePages: ServicePage[] = [
       { name: "Digital visibility", detail: "Your Google, social media and WhatsApp Business profiles, complete and consistent." },
       { name: "Social media support", detail: "An agreed number of designs each month, so your pages stay active." },
     ],
-    example: {
-      src: "/projects/olpaid-brand.webp",
-      width: 1400,
-      height: 875,
-      alt: "The Olpaid logo, colours and typeface shown together",
-      caption: "Olpaid's brand identity, created by Olmyn.",
-    },
+    summary: "Look consistent, so customers remember you.",
+    work: [work("olmyn-brand"), work("olpaid-brand"), work("olpaid-graphic")],
     description: "Brand identity, graphic design and online visibility that help Nigerian businesses look consistent and get found.",
   },
   {
@@ -90,13 +84,8 @@ export const servicePages: ServicePage[] = [
       { name: "Reports", detail: "Regular figures put together without copying between spreadsheets." },
       { name: "AI assistance", detail: "Help with drafting, sorting and summarising, with a person checking the result." },
     ],
-    example: {
-      src: "/olpaid/quick-reply.webp",
-      width: 1545,
-      height: 1092,
-      alt: "Olpaid's quick reply screen with a message about a student's balance, ready to send on WhatsApp",
-      caption: "Olpaid writes a parent's balance reply from the school's records. A staff member sends it.",
-    },
+    summary: "Spend less time on repetitive tasks.",
+    work: [],
     description: "Practical AI and workflow automation that reduces repetitive work for small businesses and organisations.",
   },
 ];

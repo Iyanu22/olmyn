@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { products } from "../data/products";
-import { projects } from "../data/projects";
+import { projectsWithPages } from "../data/projects";
 import { siteConfig } from "../data/site";
 import { servicePages } from "../data/solutions";
 
@@ -13,7 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...servicePages.map((s) => `/solutions/${s.slug}`),
     "/academy",
     "/projects",
-    ...projects.filter((p) => !p.href).map((p) => `/projects/${p.slug}`),
+    ...projectsWithPages.map((p) => `/projects/${p.slug}`),
     "/about",
     "/contact",
     "/privacy",

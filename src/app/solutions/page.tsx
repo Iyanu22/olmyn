@@ -1,11 +1,13 @@
 import Packages from "../../components/sections/Packages";
 import PageHero from "../../components/sections/PageHero";
+import WorkCollage from "../../components/sections/WorkCollage";
 import SolutionsEnquiry from "../../components/sections/SolutionsEnquiry";
 import Button from "../../components/ui/Button";
 import Container from "../../components/ui/Container";
 import SectionHeading from "../../components/ui/SectionHeading";
 import TextLink from "../../components/ui/TextLink";
 import { services } from "../../data/solutions";
+import { work } from "../../data/work";
 import { pageMetadata } from "../../lib/metadata";
 
 export const metadata = pageMetadata({
@@ -20,6 +22,7 @@ export default function SolutionsPage() {
       <PageHero
         title="Helping businesses build visibility and operate better."
         intro="From professional websites to practical business applications, branding and automation, we help businesses embrace technology and create stronger digital experiences."
+        aside={<WorkCollage eager images={[work("wiyanos"), work("tiebreak"), work("olmyn-brand")]} />}
       >
         <Button href="?request=A+quote#enquire" event="quote_click">
           Get a Quote

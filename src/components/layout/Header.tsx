@@ -37,6 +37,7 @@ export default function Header() {
   const linkStyle = (href: string) =>
     `rounded px-3 py-2 text-[0.9375rem] font-medium ${isCurrent(href) ? "text-navy underline decoration-blue decoration-2 underline-offset-8" : "text-ink hover:text-navy"}`;
   const closeMenu = () => setOpen(null);
+  const onOlpaid = pathname === "/products/olpaid";
 
   return (
     <header ref={header} className="sticky top-0 z-50 border-b border-line bg-white">
@@ -79,8 +80,13 @@ export default function Header() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <Button href="/contact" event="header_contact_click" className="!px-4 !py-2.5 text-[0.9375rem]">
-            Let&apos;s Talk
+          <Button
+            href={onOlpaid ? "/products/olpaid?request=A+demo#demo" : "/contact"}
+            variant={onOlpaid ? "forest" : "primary"}
+            event={onOlpaid ? "olpaid_demo_click" : "header_contact_click"}
+            className="!px-4 !py-2.5 text-[0.9375rem]"
+          >
+            {onOlpaid ? "Book a Demo" : "Let's Talk"}
           </Button>
           <button
             type="button"

@@ -6,6 +6,8 @@ export type Product = {
   audience: string;
   description: string;
   icon: string;
+  /** YouTube video ID of the product demonstration. The page shows a placeholder until this is set. */
+  demoVideoId: string;
   image: { src: string; alt: string; width: number; height: number };
 };
 
@@ -18,6 +20,7 @@ export const products: Product[] = [
     description:
       "Manage school fees, record payments, issue receipts and track outstanding balances from one simple platform.",
     icon: "/olpaid/icon.svg",
+    demoVideoId: "",
     image: {
       src: "/olpaid/dashboard.webp",
       alt: "Olpaid's fee overview, showing fees expected, collected and still owed for the month",

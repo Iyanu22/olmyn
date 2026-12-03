@@ -5,6 +5,9 @@ const styles = {
   primary: "bg-navy text-white hover:bg-[#0d3795]",
   secondary: "border border-navy text-navy hover:bg-sky",
   light: "bg-white text-navy hover:bg-sky",
+  /* Olpaid's own colours, for demo requests */
+  mint: "bg-mint font-semibold! text-forest hover:bg-[#5fd0a5]",
+  forest: "bg-forest text-white hover:bg-[#0b6b50]",
   outline: "border border-white/60 text-white hover:bg-white/10",
 };
 

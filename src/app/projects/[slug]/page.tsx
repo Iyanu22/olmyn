@@ -4,22 +4,22 @@ import PageHero from "../../../components/sections/PageHero";
 import Button from "../../../components/ui/Button";
 import Container from "../../../components/ui/Container";
 import TextLink from "../../../components/ui/TextLink";
-import { projects } from "../../../data/projects";
+import { projectsWithPages } from "../../../data/projects";
 import { pageMetadata } from "../../../lib/metadata";
 
 type Props = { params: Promise<{ slug: string }> };
 
-const caseStudies = projects.filter((project) => !project.href);
-
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return caseStudies.map(({ slug }) => ({ slug }));
+  return projectsWithPages.map(({ slug }) => ({ slug }));
 }
 
 const findProject = async (params: Props["params"]) => {
   const { slug } = await params;
-  return caseStudies.find((project) => project.slug === slug) ?? notFound();
+  const project = projectsWithPages.find((item) => item.slug === slug);
+  if (!project?.story) notFound();
+  return { ...project, story: project.story };
 };
 
 export async function generateMetadata({ params }: Props) {
@@ -33,34 +33,32 @@ export default async function ProjectPage({ params }: Props) {
   return (
     <>
       <PageHero title={project.name} intro={project.summary}>
-        {project.liveUrl && (
-          <Button href={project.liveUrl} event="project_live_click">
-            Visit {project.name}
-          </Button>
-        )}
+        <Button href={project.url} event={`${project.slug}_view_click`}>
+          View Project
+        </Button>
       </PageHero>
 
       <article className="py-14 md:py-20">
         <Container>
-          {project.image && (
-            <Image src={project.image.src} alt={project.image.alt} width={1400} height={875} sizes="(min-width: 1152px) 1088px, 100vw" loading="eager" className="h-auto w-full rounded-lg border border-line" />
-          )}
+          <Image src={project.image.src} alt={project.image.alt} width={1400} height={875} sizes="(min-width: 1152px) 1088px, 100vw" loading="eager" className="h-auto w-full rounded-lg border border-line" />
           <div className="mt-12 grid gap-10 md:grid-cols-2 md:gap-16">
             <section>
               <h2 className="text-2xl text-navy">The problem</h2>
-              <p className="mt-3 text-lg leading-relaxed">{project.problem}</p>
+              <p className="mt-3 text-lg leading-relaxed">{project.story.problem}</p>
             </section>
             <section>
               <h2 className="text-2xl text-navy">The solution</h2>
-              <p className="mt-3 text-lg leading-relaxed">{project.solution}</p>
+              <p className="mt-3 text-lg leading-relaxed">{project.story.solution}</p>
               <ul className="mt-5 list-disc space-y-1.5 pl-5">
-                {project.highlights.map((highlight) => (
+                {project.story.highlights.map((highlight) => (
                   <li key={highlight}>{highlight}</li>
                 ))}
               </ul>
             </section>
           </div>
-          {project.role && <p className="mt-12 max-w-3xl border-l-4 border-blue pl-5 leading-relaxed">{project.role}</p>}
+          <p className="mt-12 max-w-3xl border-l-4 border-blue pl-5 leading-relaxed">
+            <span className="font-semibold">{project.classification}.</span> {project.story.credit}
+          </p>
           <TextLink href="/projects" className="mt-12 text-navy">
             All projects
           </TextLink>

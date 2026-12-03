@@ -15,9 +15,27 @@ export const metadata = pageMetadata({
 });
 
 const commitments = [
-  { title: "Visibility for small businesses", text: "Good businesses lose customers who can't find them. We help SMEs get seen, understood and contacted online.", href: "/solutions", link: "Digital Solutions" },
-  { title: "Products of our own", text: "We build and own software for specific problems. Olpaid, our first, helps schools manage fees.", href: "/products", link: "Digital Products" },
-  { title: "Skills for more people", text: "We want more people, especially young people, to learn technology by using it.", href: "/academy", link: "Olmyn Academy" },
+  {
+    title: "Be found online",
+    problem: "Good businesses lose customers who can't find them.",
+    text: "We help them get seen, understood and contacted.",
+    href: "/solutions",
+    link: "Digital Solutions",
+  },
+  {
+    title: "Replace the paperwork",
+    problem: "Schools still work out fees by hand.",
+    text: "Before building Olpaid, we asked two schools and a tutorial centre what was hardest. They said working out balances and chasing unpaid fees, so we started there.",
+    href: "/products",
+    link: "Digital Products",
+  },
+  {
+    title: "Learn the skills",
+    problem: "Many people want to work in technology and don't know where to begin.",
+    text: "We teach them by helping them build real things.",
+    href: "/academy",
+    link: "Olmyn Academy",
+  },
 ];
 
 export default function AboutPage() {
@@ -30,17 +48,23 @@ export default function AboutPage() {
 
       <section className="py-16 md:py-24">
         <Container>
-          {commitments.map(({ title, text, href, link }) => (
-            <div key={title} className="grid gap-3 border-b border-line py-8 first:pt-0 last:border-0 last:pb-0 md:grid-cols-[1fr_1.6fr] md:gap-12">
-              <h2 className="text-2xl text-navy">{title}</h2>
-              <div>
-                <p className="text-lg leading-relaxed">{text}</p>
-                <TextLink href={href} className="mt-3 text-navy">
-                  {link}
-                </TextLink>
+          <SectionHeading title="Why Olmyn exists">Useful technology often doesn&apos;t reach the people it could help most. We work on three parts of that problem.</SectionHeading>
+          <div className="mt-10">
+            {commitments.map(({ title, problem, text, href, link }) => (
+              <div key={title} className="grid gap-3 border-t border-line py-8 md:grid-cols-[1fr_1.8fr] md:gap-12">
+                <h3 className="text-2xl text-navy">{title}</h3>
+                <div className="text-lg leading-relaxed">
+                  <p>
+                    <span className="font-semibold">{problem}</span> {text}
+                  </p>
+                  <TextLink href={href} className="mt-3 text-base text-navy">
+                    {link}
+                  </TextLink>
+                </div>
               </div>
-            </div>
-          ))}
+            ))}
+          </div>
+          <p className="border-t border-line pt-8 text-lg">We&apos;re an emerging company, and we&apos;re building our track record one project at a time.</p>
         </Container>
       </section>
 

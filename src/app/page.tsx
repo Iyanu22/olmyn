@@ -1,15 +1,17 @@
 import Image from "next/image";
 import { Check } from "lucide-react";
+import CodeSample from "../components/sections/CodeSample";
 import CtaBand from "../components/sections/CtaBand";
-import ProjectCard from "../components/sections/ProjectCard";
+import ProjectGrid from "../components/sections/ProjectGrid";
+import WorkCollage from "../components/sections/WorkCollage";
 import Button from "../components/ui/Button";
 import Container from "../components/ui/Container";
 import Screenshot from "../components/ui/Screenshot";
 import SectionHeading from "../components/ui/SectionHeading";
 import TextLink from "../components/ui/TextLink";
-import { projects } from "../data/projects";
 import { siteConfig } from "../data/site";
-import { services } from "../data/solutions";
+import { servicePages } from "../data/solutions";
+import { work } from "../data/work";
 import { pageMetadata } from "../lib/metadata";
 
 export const metadata = pageMetadata({
@@ -70,12 +72,12 @@ export default function Home() {
   return (
     <>
       <section className="overflow-hidden bg-navy text-white">
-        <Container className="grid items-center gap-12 py-14 md:py-20 lg:grid-cols-[1.1fr_1fr] lg:gap-14">
+        <Container className="grid items-center gap-12 py-14 md:py-20 lg:grid-cols-2 lg:gap-14">
           <div>
-            <h1 className="text-[2rem] leading-[1.2] sm:text-[2.5rem] xl:text-[2.875rem] xl:leading-[1.18]">{siteConfig.promise}</h1>
+            <h1 className="text-[2rem] leading-[1.2] sm:text-[2.5rem] xl:text-[2.75rem]">{siteConfig.promise}</h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed">
-              Olmyn Technologies delivers practical digital products, business solutions and technology education. We help businesses improve
-              visibility, simplify operations and embrace technology while equipping individuals with relevant digital skills.
+              We make software that simplifies daily work, create websites and brands that help businesses get found, and teach practical
+              technology skills.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Button href="/solutions" variant="light" event="hero_solutions_click">
@@ -87,26 +89,42 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="relative pb-6 lg:h-[27rem] lg:pb-0">
-            <Image
-              src="/olpaid/dashboard.webp"
-              alt="Olpaid, Olmyn's school fee software, showing fees expected, collected and still owed"
-              width={1920}
-              height={1195}
-              sizes="(min-width: 1024px) 700px, 100vw"
-              loading="eager"
-              fetchPriority="high"
-              className="h-auto w-full rounded-lg lg:absolute lg:left-10 lg:top-0 lg:w-[43rem] lg:max-w-none"
-            />
-            <Image
-              src="/olpaid/m-payment.webp"
-              alt="Recording a payment in Olpaid on a phone"
-              width={780}
-              height={1406}
-              sizes="180px"
-              loading="eager"
-              className="absolute -bottom-2 left-4 hidden h-auto w-36 rounded-xl border-4 border-navy sm:block lg:-left-2 lg:bottom-0 lg:w-44"
-            />
+          <div className="grid grid-cols-2 gap-x-4 gap-y-5 text-sm">
+            <figure className="col-span-2">
+              <Image
+                src="/olpaid/dashboard.webp"
+                alt="Olpaid's dashboard, showing fees expected, collected and still owed"
+                width={1920}
+                height={1195}
+                sizes="(min-width: 1024px) 520px, 100vw"
+                loading="eager"
+                fetchPriority="high"
+                className="aspect-[16/9] w-full rounded-lg object-cover object-top"
+              />
+              <figcaption className="mt-2">
+                <span className="font-semibold">Products:</span> Olpaid, for school fees
+              </figcaption>
+            </figure>
+            <figure>
+              <Image
+                src="/projects/bookshelf.webp"
+                alt="A website design for a reading app"
+                width={1400}
+                height={875}
+                sizes="(min-width: 1024px) 260px, 50vw"
+                loading="eager"
+                className="h-auto w-full rounded-lg"
+              />
+              <figcaption className="mt-2">
+                <span className="font-semibold">Solutions:</span> websites and brands
+              </figcaption>
+            </figure>
+            <figure>
+              <CodeSample small />
+              <figcaption className="mt-2">
+                <span className="font-semibold">Academy:</span> learning by building
+              </figcaption>
+            </figure>
           </div>
         </Container>
       </section>
@@ -154,7 +172,7 @@ export default function Home() {
               ))}
             </ul>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-              <Button href="/products/olpaid?request=A+demo#demo" variant="light" event="olpaid_demo_click">
+              <Button href="/products/olpaid?request=A+demo#demo" variant="mint" event="olpaid_demo_click">
                 Book a Demo
               </Button>
               <Button href="/products/olpaid" variant="outline" event="olpaid_explore_click">
@@ -173,25 +191,28 @@ export default function Home() {
       </section>
 
       <section className="py-16 md:py-24">
-        <Container className="grid gap-12 lg:grid-cols-[1fr_1.6fr] lg:gap-20">
-          <div className="lg:sticky lg:top-28 lg:self-start">
+        <Container className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+          <div>
             <SectionHeading title="Make your business easier to find, trust and engage with.">
-              We help businesses build a stronger digital presence through practical technology and creative solutions.
+              We build the websites, applications and brand materials that help customers choose you.
             </SectionHeading>
+            <ul className="mt-8 border-t border-line">
+              {servicePages.map(({ slug, name, summary }) => (
+                <li key={slug} className="border-b border-line py-4">
+                  <h3 className="text-lg">
+                    <TextLink href={`/solutions/${slug}`}>{name}</TextLink>
+                  </h3>
+                  <p className="mt-1.5">{summary}</p>
+                </li>
+              ))}
+            </ul>
             <Button href="/solutions" event="solutions_explore_click" className="mt-8">
               Explore Digital Solutions
             </Button>
           </div>
-          <ul className="border-t border-line">
-            {services.map(({ name, outcome, href }) => (
-              <li key={name} className="border-b border-line py-6">
-                <h3 className="text-xl">
-                  <TextLink href={href}>{name}</TextLink>
-                </h3>
-                <p className="mt-2 leading-relaxed">{outcome}</p>
-              </li>
-            ))}
-          </ul>
+          <WorkCollage
+            images={[work("tiebreak"), work("olmyn-brand"), work("bookshelf")]}
+          />
         </Container>
       </section>
 
@@ -211,11 +232,11 @@ export default function Home() {
 
       <section className="py-16 md:py-24">
         <Container>
-          <SectionHeading title="Explore what we're building." />
-          <div className="mt-10 grid gap-x-8 gap-y-12 md:grid-cols-2">
-            {projects.map((project) => (
-              <ProjectCard key={project.slug} project={project} />
-            ))}
+          <SectionHeading title="Selected Products & Projects">
+            Explore digital products and practical solutions built to solve real-world problems through technology, innovation and thoughtful design.
+          </SectionHeading>
+          <div className="mt-12">
+            <ProjectGrid />
           </div>
         </Container>
       </section>

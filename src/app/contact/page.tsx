@@ -1,8 +1,8 @@
 import PageHero from "../../components/sections/PageHero";
 import EnquiryForm from "../../components/forms/EnquiryForm";
+import Button from "../../components/ui/Button";
 import Container from "../../components/ui/Container";
 import SectionHeading from "../../components/ui/SectionHeading";
-import TextLink from "../../components/ui/TextLink";
 import WhatsAppButton from "../../components/ui/WhatsAppButton";
 import { siteConfig } from "../../data/site";
 import { pageMetadata } from "../../lib/metadata";
@@ -28,12 +28,12 @@ export default function ContactPage() {
         <Container>
           <ul className="grid gap-x-10 md:grid-cols-3">
             {routes.map(({ who, text, cta, href, event }) => (
-              <li key={who} className="border-t-4 border-blue py-6">
+              <li key={who} className="flex flex-col items-start border-t-4 border-blue py-6">
                 <h2 className="text-xl text-navy">{who}</h2>
-                <p className="mt-2">{text}</p>
-                <TextLink href={href} event={event} className="mt-5 text-navy">
+                <p className="mb-6 mt-2 flex-1">{text}</p>
+                <Button href={href} event={event} variant="secondary">
                   {cta}
-                </TextLink>
+                </Button>
               </li>
             ))}
           </ul>

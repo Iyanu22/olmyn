@@ -1,4 +1,6 @@
 import Image from "next/image";
+import { Check } from "lucide-react";
+import DemoVideo from "../../../components/sections/DemoVideo";
 import CtaBand from "../../../components/sections/CtaBand";
 import Faq from "../../../components/sections/Faq";
 import EnquiryForm from "../../../components/forms/EnquiryForm";
@@ -89,6 +91,8 @@ const steps = [
   "Follow up on outstanding payments.",
 ];
 
+const demoTopics = ["Bring in the student list you already have", "Record a payment and share the receipt", "See who owes, and send a polite reminder"];
+
 const trust = [
   { title: "Your money stays yours", text: "Parents pay your school directly. Olpaid never collects or holds school fees." },
   { title: "Your records are yours", text: "Owners can export the school's data to Excel or PDF." },
@@ -119,13 +123,13 @@ export default function OlpaidPage() {
               <Image src="/olpaid/icon.svg" alt="" width={40} height={40} unoptimized />
               Olpaid by Olmyn Technologies.
             </p>
-            <h1 className="mt-6 text-[2rem] leading-tight sm:text-4xl md:text-5xl md:leading-[1.12]">School fee management, without the paperwork.</h1>
+            <h1 className="mt-6 text-wrap text-[2rem] leading-tight sm:text-4xl md:text-5xl md:leading-[1.12]">School fee management, without the paperwork.</h1>
             <p className="mt-5 max-w-lg text-lg leading-relaxed">
               Spend less time searching through payment records and chasing outstanding fees. Manage student balances, record payments and issue
               receipts from one simple platform.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <Button href="?request=A+demo#demo" variant="light" event="olpaid_demo_click">
+              <Button href="?request=A+demo#demo" variant="mint" event="olpaid_demo_click" className="text-lg sm:px-9">
                 Book a Demo
               </Button>
               <Button href="#features" variant="outline" event="olpaid_features_click">
@@ -159,6 +163,8 @@ export default function OlpaidPage() {
         </Container>
       </section>
 
+      <DemoVideo />
+
       <section id="features" className="border-t border-line bg-mist py-16 md:py-24">
         <Container>
           <SectionHeading title="Everything you need to manage school fees more efficiently." className="text-forest" />
@@ -180,7 +186,15 @@ export default function OlpaidPage() {
               </div>
             ))}
           </div>
-          <p className="mt-12">Screens show sample data.</p>
+          <div className="mt-16 flex flex-col gap-5 border-t border-line pt-8 sm:flex-row sm:items-center sm:justify-between">
+            <p className="text-xl">
+              <span className="font-semibold text-forest">See these screens live, and ask about your own school.</span>
+              <span className="mt-1 block text-base">Everything shown here is sample data.</span>
+            </p>
+            <Button href="?request=A+demo#demo" variant="forest" event="olpaid_demo_click" className="shrink-0">
+              Book a Demo
+            </Button>
+          </div>
         </Container>
       </section>
 
@@ -216,8 +230,17 @@ export default function OlpaidPage() {
         <Container className="grid gap-10 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
           <div>
             <SectionHeading title="See how Olpaid works for your school." className="text-forest">
-              Book a demo, or ask to join the pilot we&apos;re preparing with our first schools and tutorial centres.
+              Tell us a little about your school. We&apos;ll contact you to agree a time, then show you how to:
             </SectionHeading>
+            <ul className="mt-5 space-y-2.5 text-lg">
+              {demoTopics.map((topic) => (
+                <li key={topic} className="flex gap-3">
+                  <Check size={20} aria-hidden="true" className="mt-1 shrink-0 text-[#0b6b50]" />
+                  {topic}
+                </li>
+              ))}
+            </ul>
+            <p className="mt-6">You can also ask to join the pilot we&apos;re preparing with our first schools and tutorial centres.</p>
             <h3 className="mt-8 text-lg text-forest">Pricing</h3>
             <p className="mt-1">Contact us for pricing.</p>
             <div className="mt-8">
@@ -236,7 +259,7 @@ export default function OlpaidPage() {
       </section>
 
       <CtaBand title="Give your school a simpler way to manage fees." tone="forest">
-        <Button href="?request=A+demo#demo" variant="light" event="olpaid_demo_click">
+        <Button href="?request=A+demo#demo" variant="mint" event="olpaid_demo_click">
           Book a Demo
         </Button>
         <Button href="?request=To+join+the+pilot#demo" variant="outline" event="olpaid_pilot_click">

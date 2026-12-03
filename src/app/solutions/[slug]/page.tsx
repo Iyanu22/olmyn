@@ -2,9 +2,10 @@ import { notFound } from "next/navigation";
 import Packages from "../../../components/sections/Packages";
 import PageHero from "../../../components/sections/PageHero";
 import SolutionsEnquiry from "../../../components/sections/SolutionsEnquiry";
+import WorkCollage from "../../../components/sections/WorkCollage";
+import WorkflowDiagram from "../../../components/sections/WorkflowDiagram";
 import Button from "../../../components/ui/Button";
 import Container from "../../../components/ui/Container";
-import Screenshot from "../../../components/ui/Screenshot";
 import SectionHeading from "../../../components/ui/SectionHeading";
 import { servicePages } from "../../../data/solutions";
 import { pageMetadata } from "../../../lib/metadata";
@@ -38,7 +39,7 @@ export default async function ServicePage({ params }: Props) {
 
   return (
     <>
-      <PageHero title={page.title} intro={page.intro} aside={<Screenshot {...page.example} eager />}>
+      <PageHero title={page.title} intro={page.intro} aside={page.work.length > 0 ? <WorkCollage eager images={page.work} /> : <WorkflowDiagram />}>
         <Button href="?request=A+quote#enquire" event="quote_click">
           Get a Quote
         </Button>

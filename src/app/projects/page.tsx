@@ -1,26 +1,26 @@
 import PageHero from "../../components/sections/PageHero";
 import CtaBand from "../../components/sections/CtaBand";
-import ProjectCard from "../../components/sections/ProjectCard";
+import ProjectGrid from "../../components/sections/ProjectGrid";
 import Button from "../../components/ui/Button";
 import Container from "../../components/ui/Container";
-import { projects } from "../../data/projects";
 import { pageMetadata } from "../../lib/metadata";
 
 export const metadata = pageMetadata({
-  title: "Projects",
-  description: "Products and projects by Olmyn Technologies and its founder, including Olpaid, WIYANOS, PickupLogistics and CastVote.",
+  title: "Selected Products & Projects",
+  description: "Olpaid, an Olmyn product, with Wiyanos, a collaborative hackathon project, and CastVote, an independent product experiment.",
   path: "/projects",
 });
 
 export default function ProjectsPage() {
   return (
     <>
-      <PageHero title="Explore what we're building" intro="Our own products, and projects our founder has built alone or in a team. Each one says who did the work." />
+      <PageHero
+        title="Selected Products & Projects"
+        intro="Explore digital products and practical solutions built to solve real-world problems through technology, innovation and thoughtful design."
+      />
       <section className="py-16 md:py-24">
-        <Container className="grid gap-x-8 gap-y-14 md:grid-cols-2">
-          {projects.map((project) => (
-            <ProjectCard key={project.slug} project={project} headingLevel="h2" />
-          ))}
+        <Container>
+          <ProjectGrid headingLevel="h2" />
         </Container>
       </section>
       <CtaBand title="Have a project in mind?">

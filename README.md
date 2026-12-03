@@ -25,11 +25,17 @@ Until they are set, the forms tell visitors their message hasn't been sent and o
 
 **WhatsApp.** Set `whatsappNumber` in `src/data/site.ts`. WhatsApp buttons stay hidden until it has a value.
 
+**Business email.** Once an address on your own domain can receive mail, set it as `contactEmail` in `src/data/site.ts`. Verify the sending address in Brevo too, then update `ENQUIRY_FROM_EMAIL` and `ENQUIRY_TO_EMAIL` in Vercel.
+
+**Olpaid video.** Upload the 60 to 90 second video to YouTube with captions, then set its video ID as `demoVideoId` in `src/data/products.ts`. The Olpaid page shows a placeholder until then. Mention YouTube in the Privacy Policy.
+
 **Domain.** Change `url` in `src/data/site.ts`. The sitemap, canonical links and sharing images use it.
 
 ## Deployment
 
 Vercel builds the site with `npm run build` and needs no other configuration. `main` is the live site. Every other branch gets its own preview.
+
+The black circle on previews is the Vercel Toolbar, a comment tool for your team. Visitors to the live site don't see it. To turn it off, look for Vercel Toolbar in the project settings.
 
 ## Changing content
 
