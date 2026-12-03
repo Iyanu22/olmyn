@@ -4,30 +4,23 @@ import Link from "next/link";
 type ButtonProps = {
   children: ReactNode;
   href: string;
-  variant?: "primary" | "outline" | "inverse" | "inverse-outline";
+  variant?: "primary" | "secondary" | "inverse";
   className?: string;
 };
 
-export default function Button({
-  children,
-  href,
-  variant = "primary",
-  className = "",
-}: ButtonProps) {
-  const baseStyles =
-    "inline-flex items-center justify-center rounded-md px-5 py-3 text-base font-medium transition-colors";
+const focusRing =
+  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-cta)] focus-visible:ring-offset-2";
 
-  const variantStyles = {
-    primary: "bg-primary text-background hover:bg-primary-hover",
-    outline:
-      "border border-primary text-primary hover:bg-primary hover:text-background",
-       inverse: "bg-background text-primary hover:bg-card",
-  "inverse-outline":
-    "border border-background text-background hover:bg-background hover:text-primary",
-  };
+const variantStyles: Record<NonNullable<ButtonProps["variant"]>, string> = {
+  primary: "btn-primary",
+  secondary: "btn-secondary",
+  inverse:
+    "inline-flex items-center justify-center rounded-lg px-6 py-3 text-base font-medium transition-opacity hover:opacity-90 bg-white text-[var(--brand-heading)]",
+};
 
+export default function Button({ children, href, variant = "primary", className = "" }: ButtonProps) {
   return (
-    <Link href={href} className={`${baseStyles} ${variantStyles[variant]} ${className}`}>
+    <Link href={href} className={`${variantStyles[variant]} ${focusRing} ${className}`}>
       {children}
     </Link>
   );

@@ -16,6 +16,8 @@ const esusuApi: Project = {
   summary:
     "A savings-circle (esusu/ajo) API designed as a portfolio anchor for backend and banking roles — Decimal money handling, append-only ledger, row-level locking, idempotency keys.",
 
+  attribution: "Personal project",
+
   challenge: {
     headline: "Coming soon.",
     body: "Coming soon.",
